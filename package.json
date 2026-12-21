@@ -1,0 +1,12 @@
+{
+  "name": "dr-guide",
+  "version": "1.0.0",
+  "description": "A bilingual guide to Diastasis Recti (DR) with quizzes and a grounded FAQ assistant, built for Anksh Physiotherapy Clinic, Indore.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
