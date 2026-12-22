@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Understand DR (Diastasis Recti) | Anksh Physiotherapy, Indore</title>
+<meta name="description" content="Learn what Diastasis Recti (DR) is, take a quick quiz, ask the AI assistant, and register for Dr. Shanu's Sunday online webinar. Anksh Physiotherapy Clinic, Indore." />
+<meta name="theme-color" content="#123a73" />
+<link rel="icon" href="assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+<link rel="stylesheet" href="css/style.css" />
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" id="skip" href="#main">Skip to main content</a>
+<div id="progress" class="scroll-progress" aria-hidden="true"></div>
+<div id="ribbon" class="ribbon" role="note" hidden></div>
+
+<header class="site-header">
+  <a class="brand" href="#top">
+    <img class="logo" src="assets/logo.png" alt="" width="48" height="48" />
+    <span class="brand-text"><strong>Anksh Physiotherapy</strong><span id="brand-sub"></span></span>
+  </a>
+  <nav id="nav" class="nav" aria-label="Sections"></nav>
+  <div class="tools">
+    <button id="lang-btn" class="tool" type="button" lang="hi"></button>
+    <button id="font-dec" class="tool" type="button">A−</button>
+    <button id="font-inc" class="tool" type="button">A+</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="top" class="hero" aria-labelledby="hero-title">
+    <span class="orb orb-1" aria-hidden="true"></span>
+    <span class="orb orb-2" aria-hidden="true"></span>
+    <div class="hero-text">
+      <p id="hero-kicker" class="kicker"></p>
+      <h1 id="hero-title"></h1>
+      <p id="hero-text" class="lead"></p>
+      <ul id="hero-chips" class="chips-row"></ul>
+      <div class="actions" id="hero-actions"></div>
+    </div>
+    <figure class="hero-art">
+      <img id="hero-photo" src="assets/dr-shanu.jpg" alt="" width="900" height="691" />
+      <span id="badge-a" class="badge badge-a"></span>
+      <span id="badge-b" class="badge badge-b"></span>
+    </figure>
+  </section>
+
+  <section id="register" class="band reveal" aria-labelledby="session-title"></section>
+
+  <section id="why" class="block reveal" aria-labelledby="why-title">
+    <h2 id="why-title"></h2>
+    <p id="why-intro" class="muted"></p>
+    <ul id="why-list" class="bento"></ul>
+  </section>
+
+  <section id="plans" class="block reveal" aria-labelledby="plans-title">
+    <h2 id="plans-title"></h2>
+    <p id="plans-intro" class="muted"></p>
+    <ul id="plans-list" class="plans"></ul>
+  </section>
+
+  <section id="dr" class="block reveal" aria-labelledby="dr-title">
+    <h2 id="dr-title"></h2>
+    <div class="tabs" id="dr-tabs" role="group"></div>
+    <div class="dr-grid">
+      <div id="dr-points"></div>
+      <figure class="diagrams" id="diagrams" role="img">
+        <div>
+          <svg viewBox="0 0 120 150" aria-hidden="true">
+            <path class="body" d="M30 10 Q60 0 90 10 Q112 60 100 120 Q60 145 20 120 Q8 60 30 10Z" />
+            <rect class="muscle" x="47" y="28" width="12" height="82" rx="6" />
+            <rect class="muscle" x="61" y="28" width="12" height="82" rx="6" />
+            <circle class="navel" cx="60" cy="72" r="2.4" />
+          </svg>
+          <p id="cap-normal"></p>
+        </div>
+        <div>
+          <svg viewBox="0 0 120 150" aria-hidden="true">
+            <path class="body" d="M30 10 Q60 0 90 10 Q112 60 100 120 Q60 145 20 120 Q8 60 30 10Z" />
+            <rect class="muscle m-left" x="43" y="28" width="12" height="82" rx="6" />
+            <rect class="muscle m-right" x="65" y="28" width="12" height="82" rx="6" />
+            <circle class="navel" cx="60" cy="72" r="2.4" />
+            <path class="gap" d="M56 36 L64 36 M56 60 L64 60 M56 84 L64 84 M56 104 L64 104" />
+          </svg>
+          <p id="cap-dr"></p>
+        </div>
+      </figure>
+    </div>
+    <div class="callout" id="see-doctor"></div>
+  </section>
+
+  <section id="quiz" class="block reveal" aria-labelledby="quiz-title">
+    <h2 id="quiz-title"></h2>
+    <div class="tabs" id="quiz-tabs" role="group"></div>
+    <div id="quiz-body"></div>
+  </section>
+
+  <section id="faq" class="block reveal" aria-labelledby="faq-title">
+    <h2 id="faq-title"></h2>
+    <div id="faq-list"></div>
+  </section>
+
+  <section id="ask" class="block reveal" aria-labelledby="ask-title">
+    <p class="ai-badge" id="ai-badge"></p>
+    <h2 id="ask-title"></h2>
+    <p id="ask-hint" class="muted"></p>
+    <div id="chips" class="chips"></div>
+    <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+    <form id="chat-form" class="chat-form" novalidate>
+      <label id="chat-label" class="visually-hidden" for="chat-input"></label>
+      <input id="chat-input" type="text" maxlength="300" autocomplete="off" />
+      <button id="chat-send" class="btn primary" type="submit"></button>
+    </form>
+  </section>
+
+  <section id="team" class="block reveal" aria-labelledby="team-title">
+    <h2 id="team-title"></h2>
+    <figure class="team-fig">
+      <img id="team-photo" src="assets/team.jpg" alt="" width="1149" height="872" loading="lazy" />
+      <figcaption>
+        <p id="team-tagline" class="tagline"></p>
+        <ul id="team-chips" class="chips-row"></ul>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="contact" class="band reveal" aria-labelledby="contact-title"></section>
+</main>
+
+<footer class="site-footer">
+  <p id="footer-text"></p>
+  <p class="muted">© Anksh Physiotherapy Clinic, Indore · <a id="staff-link" href="staff.html"></a></p>
+</footer>
+
+<div id="sticky" class="sticky-cta"></div>
+<section id="print-sign" class="print-sign" aria-hidden="true"></section>
+
+<noscript>
+  <p class="noscript">This page needs JavaScript. To register for the Sunday DR webinar (10:00 to 11:00 AM IST), WhatsApp +91 94797 37922.</p>
+</noscript>
+</body>
+</html>

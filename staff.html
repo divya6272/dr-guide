@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Reply Helper for clinic staff | Anksh Physiotherapy</title>
+<meta name="theme-color" content="#123a73" />
+<link rel="icon" href="assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+<link rel="stylesheet" href="css/style.css" />
+<script type="module" src="js/staff.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img class="logo" src="assets/logo.png" alt="" width="48" height="48" />
+    <span class="brand-text"><strong>Anksh Physiotherapy</strong><span>Reply Helper (for clinic staff)</span></span>
+  </a>
+  <a class="btn ghost small" href="index.html">Open the public page</a>
+</header>
+
+<main id="main" class="staff">
+  <p class="ai-badge">GenAI</p>
+  <h1>Answer DR webinar messages in seconds</h1>
+  <p class="lead">Paste what the patient wrote. Get a ready-to-send WhatsApp reply that includes the link to the full details page.</p>
+  <p class="callout-note">Do not paste names, phone numbers or medical history. Paste only the question.</p>
+
+  <form id="staff-form" novalidate>
+    <label for="patient-msg"><strong>Patient's message</strong></label>
+    <textarea id="patient-msg" class="field area" rows="4" maxlength="500" placeholder="For example: mam DR session kab hai aur fees kitni hai?"></textarea>
+    <div class="row">
+      <div>
+        <label for="reply-lang"><strong>Reply language</strong></label>
+        <select id="reply-lang" class="field">
+          <option value="hinglish">Hinglish</option>
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </div>
+      <button id="draft-btn" class="btn primary" type="submit">Draft reply</button>
+    </div>
+  </form>
+
+  <div id="reply-box" class="reply-box" hidden>
+    <p id="reply-source" class="source"></p>
+    <pre id="reply-text" class="reply-text"></pre>
+    <div class="actions">
+      <button id="copy-btn" class="btn ghost" type="button">Copy reply</button>
+      <a id="wa-btn" class="btn primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/">Open in WhatsApp</a>
+    </div>
+    <p id="copy-status" class="muted" role="status"></p>
+  </div>
+</main>
+</body>
+</html>
