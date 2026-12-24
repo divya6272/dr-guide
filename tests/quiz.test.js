@@ -37,3 +37,20 @@ test('every quiz statement is bilingual with a valid answer', () => {
     assert.ok(q.statement.en && q.statement.hi && q.explain.en && q.explain.hi);
   }
 });
+
+import { isValidYears } from '../lib/quiz.js';
+
+test('years option: needs a whole number from 1 to 60', () => {
+  const base = { stage: 'delivered', delivery: 'normal', since: 'years' };
+  assert.equal(recommendStage({ ...base, years: '3' }).years, 3);
+  assert.equal(recommendStage({ ...base, years: 12 }).key, 'post');
+  for (const bad of ['', '0', '61', '2.5', 'abc', undefined, null, '-4']) assert.equal(recommendStage({ ...base, years: bad }), null, `years=${bad}`);
+  assert.equal(recommendStage({ stage: 'delivered', delivery: 'normal', since: 'gt6m', years: 'ignored' }).years, null);
+});
+
+test('isValidYears accepts typed text and numbers', () => {
+  assert.equal(isValidYears('7'), true);
+  assert.equal(isValidYears(60), true);
+  assert.equal(isValidYears(''), false);
+  assert.equal(isValidYears('1e1'), true); // 10, a whole number
+});
