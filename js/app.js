@@ -4,10 +4,10 @@
  */
 import { h, mount, icon } from './dom.js';
 import { initReveal, initScrollProgress } from './fx.js';
-import { buildMatrix, qrSvgElement, qrPngDataUrl } from './qr-view.js';
 import { SITE, UI, EDU, WHY, PLANS, FAQS, MYTH_FACT, STAGE_RESULTS } from '../content/content.js';
 import { whatsappLink, telLink, instagramLink, youtubeLink, mapsLink } from '../lib/links.js';
-import { scoreMythFact, recommendStage } from '../lib/quiz.js';
+import { scoreMythFact, recommendStage, isValidYears } from '../lib/quiz.js';
+import { validateBooking } from '../lib/booking.js';
 import { matchFaq } from '../lib/faq.js';
 import { triage, SAFETY_REPLY } from '../lib/safety.js';
 
@@ -22,6 +22,7 @@ const state = {
   mf: {},
   stage: {},
   stageResult: null,
+  book: { plan: 'webinar', name: '', phone: '', when: '', consent: false, website: '', errors: {}, status: 'idle', phone10: '' },
   chat: [],
   busy: false,
   fontStep: 0,
@@ -29,9 +30,10 @@ const state = {
 
 const t = (text) => text[state.lang];
 const fmt = (text, vars) => Object.entries(vars).reduce((s, [k, v]) => s.replaceAll(`{${k}}`, v), text);
-const pad = (n) => String(n).padStart(2, '0');
 const register = (message) => whatsappLink(clinic.whatsapp, message ?? t(UI.registerMessage));
-const formUrl = SITE.registerUrl;
+const planName = (id) => t(PLANS.find((p) => p.id === id).title);
+/** A link to the booking form that also picks the session. */
+const toBook = (label, cls, planId) => h('a', { class: cls, href: '#book', onclick: () => { if (planId) selectPlan(planId); } }, label);
 const feeText = () => (SITE.session.fee ? t(SITE.session.fee) : t(UI.feeAsk));
 const btn = (label, href, cls = 'btn') => h('a', { class: cls, href, target: '_blank', rel: 'noopener noreferrer' }, label);
 
@@ -50,9 +52,9 @@ function renderChrome() {
   $('staff-link').textContent = t(UI.staffLink);
   mount($('nav'),
     [['#plans', UI.navPlans], ['#why', UI.navWhy], ['#dr', UI.navDr], ['#quiz', UI.navQuiz], ['#ask', UI.navAsk]].map(([href, label]) => h('a', { href }, t(label))),
-    btn(t(UI.register), formUrl, 'nav-cta'));
+    toBook(t(UI.register), 'nav-cta', 'webinar'));
   mount($('sticky'),
-    btn(fmt(t(UI.stickyRegister), { fee: feeText() }), formUrl, 'btn primary'),
+    toBook(fmt(t(UI.stickyRegister), { fee: feeText() }), 'btn primary', 'webinar'),
     h('a', { class: 'btn ghost', href: '#plans' }, t(UI.seeAllSessions)));
 }
 
@@ -64,35 +66,11 @@ function renderHero() {
   $('badge-a').textContent = `${clinic.doctor}, ${clinic.degree}`;
   $('badge-b').textContent = t(UI.badgeDoctor);
   mount($('hero-chips'), UI.heroChips.map((c) => h('li', {}, t(c))), h('li', {}, `${t(UI.feeLabel)} ${feeText()}`));
-  mount($('hero-actions'), btn(t(UI.register), formUrl, 'btn primary'), h('a', { class: 'btn ghost', href: '#plans' }, t(UI.seeAllSessions)));
+  mount($('hero-actions'), toBook(t(UI.register), 'btn primary', 'webinar'), h('a', { class: 'btn ghost', href: '#plans' }, t(UI.seeAllSessions)));
 }
 
-/* ---------- register band: steps and QR ---------- */
+/* ---------- register band: webinar details and the booking form ---------- */
 const fact = (label, value) => h('div', { class: 'fact' }, h('dt', {}, label), h('dd', {}, value));
-
-let qrMatrix = null;
-function matrix() {
-  qrMatrix ??= buildMatrix(formUrl);
-  return qrMatrix;
-}
-
-function downloadQr() {
-  const a = h('a', { href: qrPngDataUrl(matrix()), download: 'anksh-dr-webinar-qr.png' });
-  document.body.append(a);
-  a.click();
-  a.remove();
-}
-
-function renderPrintSign() {
-  mount($('print-sign'),
-    h('img', { src: 'assets/logo.png', alt: '', width: '120', height: '120' }),
-    h('h2', {}, t(UI.qrTitle)),
-    qrSvgElement(matrix(), t(UI.qrAlt)),
-    h('p', { class: 'sign-sub' }, t(UI.signSub)),
-    h('p', { class: 'sign-fee' }, `${t(UI.feeLabel)}: ${feeText()}`),
-    h('p', {}, `${clinic.doctor}, ${clinic.degree} · ${clinic.name}`),
-    h('p', {}, `WhatsApp +91 ${clinic.phones[1]} · Instagram @${clinic.instagram}`));
-}
 
 function renderRegister() {
   mount($('register'), h('div', { class: 'band-inner' },
@@ -105,17 +83,100 @@ function renderRegister() {
         fact(t(UI.joinLabel), t(UI.joinValue)),
         fact(t(UI.feeLabel), feeText())),
       h('h3', { class: 'steps-title' }, t(UI.howTitle)),
-      h('ol', { class: 'steps' }, UI.howSteps.map((s) => h('li', {}, t(s)))),
-      h('div', { class: 'actions' }, btn(t(UI.register), formUrl, 'btn primary'))),
-    h('div', { class: 'qr-card' },
-      h('h3', {}, t(UI.qrTitle)),
-      h('div', { class: 'qr-frame' }, qrSvgElement(matrix(), t(UI.qrAlt))),
-      h('p', { class: 'muted' }, t(UI.qrText)),
-      h('div', { class: 'qr-actions' },
-        btn(t(UI.qrOpen), formUrl, 'btn ghost small'),
-        h('button', { type: 'button', class: 'btn ghost small', onclick: downloadQr }, t(UI.qrDownload)),
-        h('button', { type: 'button', class: 'btn ghost small', onclick: () => window.print() }, t(UI.qrPrint))))));
-  renderPrintSign();
+      h('ol', { class: 'steps' }, UI.howSteps.map((x) => h('li', {}, t(x))))),
+    h('div', { id: 'book', class: 'book-card' })));
+  renderBooking();
+}
+
+/* ---------- booking form: sends the request to the clinic's email ---------- */
+function selectPlan(id) {
+  state.book.plan = id;
+  state.book.errors = {};
+  state.book.status = 'idle';
+  renderBooking();
+}
+
+function field({ key, label, type = 'text', attrs = {}, hint }) {
+  const b = state.book;
+  const bad = Boolean(b.errors[key]);
+  return h('div', { class: 'ff' },
+    h('label', { for: `f-${key}` }, label),
+    h('input', {
+      id: `f-${key}`, class: 'field', type, value: b[key], 'aria-invalid': bad ? 'true' : null, 'aria-describedby': bad ? `err-${key}` : null,
+      oninput: (e) => { b[key] = e.target.value; }, ...attrs,
+    }),
+    hint ? h('p', { class: 'muted small-note' }, hint) : null,
+    bad ? h('p', { class: 'field-error', id: `err-${key}`, role: 'alert' }, t(UI[`e${key[0].toUpperCase()}${key.slice(1)}`])) : null);
+}
+
+function bookStatus() {
+  const b = state.book;
+  const wa = () => btn(t(UI.sendOnWhatsApp), register(fmt(t(UI.bookWaMessage), { plan: planName(b.plan), name: b.name.trim(), phone: b.phone.trim(), when: b.when.trim() })), 'btn primary small');
+  if (b.status === 'done') return h('p', { class: 'ok' }, fmt(t(UI.bookDone), { phone: `+91 ${b.phone10}` }));
+  if (b.status === 'demo') return [h('p', { class: 'notice' }, t(UI.bookDemo)), wa()];
+  if (b.status === 'fail') return [h('p', { class: 'field-error' }, t(UI.bookFail)), wa()];
+  if (b.status === 'rate') return [h('p', { class: 'field-error' }, t(UI.bookTooMany)), wa()];
+  return null;
+}
+
+function renderBooking() {
+  const b = state.book;
+  mount($('book'),
+    h('h3', {}, t(UI.bookTitle)),
+    h('p', { class: 'muted' }, t(UI.bookIntro)),
+    h('form', { id: 'book-form', novalidate: true, onsubmit: submitBooking },
+      h('fieldset', { class: 'group' }, h('legend', {}, t(UI.fSession)),
+        PLANS.map((p) => h('label', { class: 'radio' },
+          h('input', { type: 'radio', name: 'plan', id: `plan-${p.id}`, value: p.id, checked: b.plan === p.id, onchange: () => selectPlan(p.id) }),
+          h('span', {}, `${t(p.title)} · ${t(p.fee)}`))),
+        b.errors.plan ? h('p', { class: 'field-error', role: 'alert' }, t(UI.ePlan)) : null),
+      field({ key: 'name', label: t(UI.fName), attrs: { autocomplete: 'name', maxlength: '60' } }),
+      field({ key: 'phone', label: t(UI.fPhone), type: 'tel', attrs: { autocomplete: 'tel-national', inputmode: 'numeric', maxlength: '16' } }),
+      b.plan === 'webinar'
+        ? h('p', { class: 'muted small-note' }, t(UI.fWebinarNote))
+        : field({ key: 'when', label: t(UI.fWhen), attrs: { maxlength: '100' }, hint: t(UI.fWhenHint) }),
+      h('label', { class: 'radio consent' },
+        h('input', { type: 'checkbox', id: 'f-consent', checked: b.consent, 'aria-invalid': b.errors.consent ? 'true' : null, onchange: (e) => { b.consent = e.target.checked; } }),
+        h('span', {}, t(UI.fConsent))),
+      b.errors.consent ? h('p', { class: 'field-error', role: 'alert' }, t(UI.eConsent)) : null,
+      h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', {}, 'Website', h('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', oninput: (e) => { b.website = e.target.value; } }))),
+      h('button', { class: 'btn primary', type: 'submit', disabled: b.status === 'sending' }, b.status === 'sending' ? t(UI.fSending) : t(UI.fSubmit))),
+    h('div', { id: 'book-status', class: 'book-status', role: 'status', tabindex: '-1' }, bookStatus()));
+}
+
+async function submitBooking(event) {
+  event.preventDefault();
+  const b = state.book;
+  if (b.status === 'sending') return;
+  const check = validateBooking({ plan: b.plan, name: b.name, phone: b.phone, when: b.when, consent: b.consent });
+  if (!check.ok) {
+    b.errors = check.errors;
+    b.status = 'idle';
+    renderBooking();
+    document.querySelector('#book [aria-invalid="true"], #book .field-error')?.closest('.ff, .group, .consent')?.querySelector('input')?.focus();
+    return;
+  }
+  b.errors = {};
+  b.status = 'sending';
+  b.phone10 = check.value.phone;
+  renderBooking();
+  let status = 'fail';
+  try {
+    const res = await fetch('/api/book', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...check.value, consent: true, website: b.website }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 429) status = 'rate';
+    else if (res.ok && data.delivered) status = 'done';
+    else if (res.ok && data.reason === 'not_configured') status = 'demo';
+    else if (res.ok && data.reason === 'ignored') status = 'done';
+  } catch {
+    status = 'fail';
+  }
+  b.status = status;
+  if (status === 'done') Object.assign(b, { name: '', phone: '', when: '', consent: false });
+  renderBooking();
+  $('book-status')?.focus();
 }
 
 /* ---------- the three ways to work with Dr. Shanu ---------- */
@@ -127,9 +188,7 @@ function renderPlans() {
     h('h3', {}, t(p.title)),
     h('p', {}, t(p.text)),
     h('ul', { class: 'plan-points' }, p.points.map((x) => h('li', {}, t(x)))),
-    p.id === 'webinar'
-      ? btn(t(UI.register), formUrl, 'btn primary')
-      : btn(t(UI.book), whatsappLink(clinic.whatsapp, t(p.message)), 'btn ghost'))));
+    toBook(p.id === 'webinar' ? t(UI.register) : t(UI.book), p.id === 'webinar' ? 'btn primary' : 'btn ghost', p.id))));
 }
 
 function renderTeam() {
@@ -205,11 +264,6 @@ function radioGroup(name, legend, options) {
     }), h('span', {}, t(o.label)))));
 }
 
-function aboutText() {
-  const { stage, delivery, since } = state.stage;
-  return (stage === 'delivered' ? [delivery, since] : [stage]).map((p) => t(UI.aboutParts[p])).join(', ');
-}
-
 function renderStageQuiz() {
   const delivered = state.stage.stage === 'delivered';
   const result = state.stageResult;
@@ -217,6 +271,14 @@ function renderStageQuiz() {
     radioGroup('stage', t(UI.q1), UI.stageOptions),
     delivered ? radioGroup('delivery', t(UI.q2), UI.deliveryOptions) : null,
     delivered ? radioGroup('since', t(UI.q3), UI.sinceOptions) : null,
+    delivered && state.stage.since === 'years'
+      ? h('div', { class: 'years-row' },
+        h('label', { for: 'years-input' }, t(UI.yearsLabel)),
+        h('input', {
+          id: 'years-input', class: 'field', type: 'number', min: '1', max: '60', step: '1', inputmode: 'numeric', placeholder: t(UI.yearsHint), value: state.stage.years ?? '',
+          oninput: (e) => { state.stage.years = e.target.value; state.stageResult = null; },
+        }))
+      : null,
     h('button', {
       class: 'btn primary', type: 'button',
       onclick: () => {
@@ -227,7 +289,7 @@ function renderStageQuiz() {
       },
     }, t(UI.seeResult)),
     h('div', { id: 'stage-result', class: 'result', tabindex: '-1', role: 'status' }, result ? (result.error
-      ? h('p', {}, t(UI.fillAll))
+      ? [h('p', {}, t(UI.fillAll)), state.stage.since === 'years' && !isValidYears(state.stage.years) ? h('p', { class: 'field-error' }, t(UI.yearsInvalid)) : null]
       : [
         h('h3', {}, t(STAGE_RESULTS[result.rec.key].title)),
         h('p', {}, t(STAGE_RESULTS[result.rec.key].text)),
@@ -236,9 +298,9 @@ function renderStageQuiz() {
         result.rec.key === 'pre'
           ? btn(t(UI.askClinic), register(), 'btn primary')
           : [
-            btn(t(UI.register), formUrl, 'btn primary'),
+            toBook(t(UI.register), 'btn primary', 'webinar'),
             h('p', { class: 'muted' }, t(UI.quizResultPersonal)),
-            btn(t(UI.book), register(fmt(t(UI.registerMessageWith), { about: aboutText() })), 'btn ghost'),
+            toBook(t(UI.book), 'btn ghost', 'personal'),
           ],
       ]) : null),
   ];
