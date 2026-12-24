@@ -8,8 +8,8 @@
 const L = (en, hi) => ({ en, hi });
 
 export const SITE = Object.freeze({
-  /** Set to true once Dr. Shanu has reviewed all the text. While false, a "draft" ribbon shows. */
-  approved: false,
+  /** Dr. Shanu has reviewed the text. Set to false to show the yellow "draft" ribbon again. */
+  approved: true,
   clinic: {
     name: 'Anksh Physiotherapy Clinic',
     doctor: 'Dr. Shanu Rohira Paryani',
@@ -22,8 +22,6 @@ export const SITE = Object.freeze({
     instagram: 'ankshphysiotherapy',
     youtube: 'ankshphysiotherapy',
   },
-  /** Registration form for the Sunday webinar. The QR code and every "Register" button open this link. */
-  registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSeLytz821EBdh3ZWLC-G2qycB6lqr0Y-ljvBokq4WZWUICOAw/viewform',
   session: {
     weekday: 0, // Sunday
     startHour: 10,
@@ -42,12 +40,12 @@ export const UI = Object.freeze({
   plansTitle: L('Your path with Dr. Shanu', 'डॉ. शानू के साथ आपका रास्ता'),
   plansIntro: L('Start with the Sunday webinar. Then choose the help that fits you.', 'रविवार के वेबिनार से शुरू करें। फिर वह मदद चुनें जो आपके लिए सही हो।'),
   stepWord: L('Step {n}', 'चरण {n}'),
-  book: L('Book on WhatsApp', 'WhatsApp पर बुक करें'),
+  book: L('Book this session', 'यह सेशन बुक करें'),
   teamTitle: L('Meet the Anksh team', 'अंकश की टीम से मिलिए'),
   teamTagline: L('Move Better · Feel Stronger · Live Healthier', 'बेहतर चलें · मज़बूत महसूस करें · स्वस्थ जिएँ'),
   teamChips: [L('Pain Relief', 'दर्द से राहत'), L('Recover Faster', 'जल्दी रिकवरी'), L('Live Active', 'सक्रिय जीवन')],
   teamAlt: L('The Anksh Physiotherapy team with Dr. Shanu in front of the clinic logo', 'क्लिनिक के लोगो के सामने डॉ. शानू और अंकश फ़िज़ियोथेरेपी की टीम'),
-  quizResultPersonal: L('Prefer personal advice? Book a personal consultation on WhatsApp.', 'पर्सनल सलाह चाहिए? WhatsApp पर पर्सनल कंसल्टेशन बुक करें।'),
+  quizResultPersonal: L('Prefer personal advice? Book a personal consultation.', 'पर्सनल सलाह चाहिए? पर्सनल कंसल्टेशन बुक करें।'),
   navDr: L('What is DR', 'DR क्या है'),
   navQuiz: L('Quiz', 'क्विज़'),
   navAsk: L('Ask AI', 'AI से पूछें'),
@@ -57,13 +55,6 @@ export const UI = Object.freeze({
     L('English + हिन्दी', 'English + हिन्दी'),
   ],
   badgeDoctor: L('Physiotherapist · Women\'s health', 'फ़िज़ियोथेरेपिस्ट · महिला स्वास्थ्य'),
-  qrTitle: L('Scan to register', 'रजिस्टर करने के लिए स्कैन करें'),
-  qrText: L('Scan to open the registration form. Share it with friends who need it too.', 'रजिस्ट्रेशन फ़ॉर्म खोलने के लिए स्कैन करें। जिन्हें ज़रूरत हो उनके साथ शेयर करें।'),
-  qrAlt: L('QR code to register for the Sunday DR webinar', 'रविवार के DR वेबिनार में रजिस्टर करने का QR कोड'),
-  qrOpen: L('Open the form', 'फ़ॉर्म खोलें'),
-  qrDownload: L('Download QR', 'QR डाउनलोड करें'),
-  qrPrint: L('Print QR sign', 'QR साइन प्रिंट करें'),
-  signSub: L('DR Webinar · Every Sunday 10:00 to 11:00 AM · Online', 'DR वेबिनार · हर रविवार सुबह 10:00 से 11:00 · ऑनलाइन'),
   stickyRegister: L('Register · {fee}', 'रजिस्टर करें · {fee}'),
   aiBadge: L('GenAI assistant', 'GenAI असिस्टेंट'),
   aiSub: L('Ask in English, Hindi or Hinglish. It answers only from Dr. Shanu\'s own information, and sends medical questions to a doctor.', 'English, हिन्दी या Hinglish में पूछें। यह सिर्फ़ डॉ. शानू की जानकारी से जवाब देता है, और मेडिकल सवाल डॉक्टर के पास भेजता है।'),
@@ -86,6 +77,27 @@ export const UI = Object.freeze({
   whenValue: L('Every Sunday, 10:00 to 11:00 AM (IST)', 'हर रविवार, सुबह 10:00 से 11:00 बजे (IST)'),
   joinLabel: L('How you join', 'कैसे जुड़ें'),
   joinValue: L('A WhatsApp group for the session', 'सेशन का WhatsApp ग्रुप'),
+  bookTitle: L('Book your session', 'अपना सेशन बुक करें'),
+  bookIntro: L('Choose a session and leave your name and phone number. The clinic will contact you.', 'सेशन चुनें और अपना नाम व फ़ोन नंबर दें। क्लिनिक आपसे संपर्क करेगी।'),
+  fSession: L('Which session?', 'कौन सा सेशन?'),
+  fName: L('Your name', 'आपका नाम'),
+  fPhone: L('Phone number (10 digits)', 'फ़ोन नंबर (10 अंक)'),
+  fWhen: L('Preferred day or time (optional)', 'पसंदीदा दिन या समय (वैकल्पिक)'),
+  fWhenHint: L('Please do not write medical details here.', 'कृपया यहाँ मेडिकल जानकारी न लिखें।'),
+  fWebinarNote: L('The webinar is every Sunday 10:00 to 11:00 AM, so no time is needed.', 'वेबिनार हर रविवार सुबह 10:00 से 11:00 बजे है, इसलिए समय बताने की ज़रूरत नहीं।'),
+  fConsent: L('I agree that the clinic may contact me on this number about my booking.', 'मैं सहमत हूँ कि क्लिनिक मेरी बुकिंग के बारे में इस नंबर पर संपर्क कर सकती है।'),
+  fSubmit: L('Send booking request', 'बुकिंग रिक्वेस्ट भेजें'),
+  fSending: L('Sending…', 'भेज रहे हैं…'),
+  eName: L('Please enter your name (2 to 60 letters).', 'कृपया अपना नाम लिखें (2 से 60 अक्षर)।'),
+  ePhone: L('Please enter a valid 10-digit mobile number.', 'कृपया 10 अंकों का सही मोबाइल नंबर लिखें।'),
+  ePlan: L('Please choose a session.', 'कृपया एक सेशन चुनें।'),
+  eConsent: L('Please tick the box to continue.', 'आगे बढ़ने के लिए बॉक्स पर टिक करें।'),
+  bookDone: L('Request sent. The clinic will contact you on {phone}.', 'रिक्वेस्ट भेज दी गई। क्लिनिक आपसे {phone} पर संपर्क करेगी।'),
+  bookDemo: L('Demo mode: this request was NOT sent to the clinic yet. Please confirm on WhatsApp.', 'डेमो मोड: यह रिक्वेस्ट अभी क्लिनिक को नहीं भेजी गई। कृपया WhatsApp पर कन्फ़र्म करें।'),
+  bookFail: L('We could not send your request. Please send it on WhatsApp instead.', 'हम आपकी रिक्वेस्ट नहीं भेज पाए। कृपया इसे WhatsApp पर भेजें।'),
+  bookTooMany: L('Too many requests. Please try again in a while, or use WhatsApp.', 'बहुत ज़्यादा रिक्वेस्ट। कृपया थोड़ी देर बाद कोशिश करें, या WhatsApp इस्तेमाल करें।'),
+  sendOnWhatsApp: L('Send on WhatsApp', 'WhatsApp पर भेजें'),
+  bookWaMessage: L('Hi, I would like to book: {plan}. My name is {name}, phone {phone}. {when}', 'नमस्ते, मैं बुक करना चाहती हूँ: {plan}। मेरा नाम {name} है, फ़ोन {phone}। {when}'),
   seeAllSessions: L('See all sessions', 'सभी सेशन देखें'),
   modeLabel: L('Where', 'कहाँ'),
   modeValue: L('Online, from your phone', 'ऑनलाइन, अपने फ़ोन से'),
@@ -93,8 +105,8 @@ export const UI = Object.freeze({
   feeAsk: L('Ask on WhatsApp', 'WhatsApp पर पूछें'),
   howTitle: L('How to register', 'रजिस्टर कैसे करें'),
   howSteps: [
-    L('Tap "Register for the webinar" or scan the QR code, and fill the short form.', '"वेबिनार के लिए रजिस्टर करें" दबाएँ या QR कोड स्कैन करें, और छोटा फ़ॉर्म भरें।'),
-    L('Join the WhatsApp group for the session.', 'सेशन के WhatsApp ग्रुप से जुड़ें।'), // CONFIRM: how the group link is shared
+    L('Choose "Sunday group webinar" in the booking form and send your name and phone number.', 'बुकिंग फ़ॉर्म में "रविवार ग्रुप वेबिनार" चुनें और अपना नाम व फ़ोन नंबर भेजें।'),
+    L('The clinic contacts you and adds you to the WhatsApp group for the session.', 'क्लिनिक आपसे संपर्क करके आपको सेशन के WhatsApp ग्रुप में जोड़ेगी।'), // CONFIRM: how the group link is shared
     L('Be online every Sunday, 10:00 to 11:00 AM. Dr. Shanu explains what DR is.', 'हर रविवार सुबह 10:00 से 11:00 बजे ऑनलाइन रहें। डॉ. शानू समझाती हैं कि DR क्या है।'),
   ],
   whyTitle: L('Why join the session?', 'सेशन में क्यों जुड़ें?'),
@@ -130,7 +142,11 @@ export const UI = Object.freeze({
     { value: 'lt6w', label: L('Less than 6 weeks', '6 हफ़्ते से कम') },
     { value: '6w6m', label: L('6 weeks to 6 months', '6 हफ़्ते से 6 महीने') },
     { value: 'gt6m', label: L('More than 6 months', '6 महीने से ज़्यादा') },
+    { value: 'years', label: L('It has been years (I will type how many)', 'सालों हो गए (मैं कितने साल लिखूँगी)') },
   ],
+  yearsLabel: L('How many years ago?', 'कितने साल पहले?'),
+  yearsHint: L('Type a number, for example 2', 'संख्या लिखें, जैसे 2'),
+  yearsInvalid: L('Please type a whole number of years, from 1 to 60.', 'कृपया साल की पूरी संख्या लिखें, 1 से 60 के बीच।'),
   seeResult: L('See my result', 'मेरा नतीजा देखें'),
   fillAll: L('Please answer all the questions.', 'कृपया सभी सवालों के जवाब दें।'),
   resultNote: L('This is general information, not a check-up.', 'यह सामान्य जानकारी है, जाँच नहीं।'),
@@ -155,16 +171,6 @@ export const UI = Object.freeze({
     'यह पेज DR को समझने के लिए सामान्य जानकारी देता है। यह चिकित्सीय सलाह नहीं है और डॉक्टर या फ़िज़ियोथेरेपिस्ट की जाँच का विकल्प नहीं है।',
   ),
   registerMessage: L('Hi, I would like to know more about the DR sessions.', 'नमस्ते, मैं DR सेशन के बारे में और जानना चाहती हूँ।'),
-  registerMessageWith: L('Hi, I would like to book a personal consultation. About me: {about}.', 'नमस्ते, मैं पर्सनल कंसल्टेशन बुक करना चाहती हूँ। मेरे बारे में: {about}।'),
-  aboutParts: {
-    pregnant: L('pregnant', 'गर्भवती'),
-    planning: L('planning a pregnancy', 'प्रेगनेंसी की योजना'),
-    normal: L('normal delivery', 'नॉर्मल डिलीवरी'),
-    csection: L('C-section', 'सी-सेक्शन'),
-    lt6w: L('less than 6 weeks ago', '6 हफ़्ते से कम'),
-    '6w6m': L('6 weeks to 6 months ago', '6 हफ़्ते से 6 महीने पहले'),
-    gt6m: L('more than 6 months ago', '6 महीने से ज़्यादा पहले'),
-  },
 });
 
 /** The reasons to join, taken from the clinic's own poster. No promises about results. */
@@ -183,15 +189,14 @@ export const PLANS = Object.freeze([
     fee: L('₹99', '₹99'),
     title: L('Sunday group webinar', 'रविवार ग्रुप वेबिनार'),
     text: L('Join the group and hear Dr. Shanu explain what DR is. The best place to start.', 'ग्रुप से जुड़ें और डॉ. शानू से सुनें कि DR क्या है। शुरुआत के लिए सबसे अच्छा।'),
-    points: [L('Every Sunday, 10:00 to 11:00 AM', 'हर रविवार, सुबह 10:00 से 11:00'), L('Online, with a WhatsApp group', 'ऑनलाइन, WhatsApp ग्रुप के साथ'), L('Fill the form or scan the QR', 'फ़ॉर्म भरें या QR स्कैन करें')],
+    points: [L('Every Sunday, 10:00 to 11:00 AM', 'हर रविवार, सुबह 10:00 से 11:00'), L('Online, with a WhatsApp group', 'ऑनलाइन, WhatsApp ग्रुप के साथ'), L('Book with your name and phone', 'नाम और फ़ोन नंबर से बुक करें')],
   },
   {
     id: 'personal',
     fee: L('₹300', '₹300'),
     title: L('Personal consultation', 'पर्सनल कंसल्टेशन'),
     text: L('For those who prefer not to join a group and want to understand their own case personally.', 'उनके लिए जो ग्रुप में नहीं आना चाहतीं और अपनी स्थिति को पर्सनली समझना चाहती हैं।'),
-    points: [L('One-to-one with Dr. Shanu', 'डॉ. शानू के साथ वन-टू-वन'), L('Your own case, explained personally', 'आपकी अपनी स्थिति, पर्सनली समझाई गई'), L('Book on WhatsApp', 'WhatsApp पर बुक करें')],
-    message: L('Hi, I would like to book a personal consultation (₹300).', 'नमस्ते, मैं पर्सनल कंसल्टेशन (₹300) बुक करना चाहती हूँ।'),
+    points: [L('One-to-one with Dr. Shanu', 'डॉ. शानू के साथ वन-टू-वन'), L('Your own case, explained personally', 'आपकी अपनी स्थिति, पर्सनली समझाई गई'), L('Book on this page', 'इसी पेज पर बुक करें')],
   },
   {
     id: 'treatment',
@@ -199,7 +204,6 @@ export const PLANS = Object.freeze([
     title: L('Treatment package', 'ट्रीटमेंट पैकेज'),
     text: L('When you understand your case and want treatment from Dr. Shanu herself. After the sessions, you continue on your own.', 'जब आप अपनी स्थिति समझ चुकी हों और खुद डॉ. शानू से इलाज चाहती हों। सेशन के बाद आप खुद आगे जारी रखती हैं।'),
     points: [L('4 sessions in a month', 'महीने में 4 सेशन'), L('One session every week', 'हर हफ़्ते 1 सेशन'), L('Then you continue on your own', 'फिर आप खुद जारी रखती हैं')],
-    message: L('Hi, I would like to know about the treatment package (₹1200).', 'नमस्ते, मैं ट्रीटमेंट पैकेज (₹1200) के बारे में जानना चाहती हूँ।'),
   },
 ]);
 
@@ -245,9 +249,9 @@ export const FAQS = Object.freeze([
   },
   {
     id: 'join',
-    q: L('How do I join or get added?', 'मैं कैसे जुड़ूँ या ऐड हूँ?'),
-    a: L('Fill the short registration form (tap the Register button or scan the QR code on this page). Then you join the WhatsApp group for the Sunday session.', 'छोटा रजिस्ट्रेशन फ़ॉर्म भरें (इस पेज का रजिस्टर बटन दबाएँ या QR कोड स्कैन करें)। फिर आप रविवार के सेशन के WhatsApp ग्रुप से जुड़ जाती हैं।'), // CONFIRM
-    keywords: ['join', 'kaise', 'link', 'add', 'added', 'register', 'registration', 'group', 'zoom', 'meet', 'jud', 'जुड़', 'कैसे', 'रजिस्टर', 'ऐड'],
+    q: L('How do I book or join?', 'मैं बुक कैसे करूँ या कैसे जुड़ूँ?'),
+    a: L('Use the booking form on this page: choose the session, then send your name and phone number. The clinic will contact you, and for the Sunday webinar will add you to the WhatsApp group.', 'इस पेज के बुकिंग फ़ॉर्म में सेशन चुनें और अपना नाम व फ़ोन नंबर भेजें। क्लिनिक आपसे संपर्क करेगी, और रविवार के वेबिनार के लिए आपको WhatsApp ग्रुप में जोड़ेगी।'), // CONFIRM
+    keywords: ['join', 'kaise', 'link', 'add', 'added', 'register', 'registration', 'group', 'zoom', 'meet', 'book', 'booking', 'appointment', 'jud', 'जुड़', 'कैसे', 'रजिस्टर', 'ऐड', 'बुक', 'अपॉइंटमेंट'],
   },
   {
     id: 'fee',
@@ -282,7 +286,7 @@ export const FAQS = Object.freeze([
   {
     id: 'personal',
     q: L('Can I get personal advice instead of the group?', 'क्या ग्रुप की जगह पर्सनल सलाह मिल सकती है?'),
-    a: L('Yes. A personal consultation with Dr. Shanu is ₹300, for those who prefer not to join a group. Book it on WhatsApp.', 'हाँ। जो ग्रुप में नहीं आना चाहतीं, उनके लिए डॉ. शानू के साथ पर्सनल कंसल्टेशन ₹300 का है। WhatsApp पर बुक करें।'), // CONFIRM: mode and duration
+    a: L('Yes. A personal consultation with Dr. Shanu is ₹300, for those who prefer not to join a group. Book it with the booking form on this page.', 'हाँ। जो ग्रुप में नहीं आना चाहतीं, उनके लिए डॉ. शानू के साथ पर्सनल कंसल्टेशन ₹300 का है। इस पेज के बुकिंग फ़ॉर्म से बुक करें।'), // CONFIRM: mode and duration
     keywords: ['personal', 'consultation', 'consult', 'private', 'individual', 'one-to-one', 'alone', 'group', 'nahi aana', 'nahi aani', 'पर्सनल', 'कंसल्टेशन'],
   },
   {
