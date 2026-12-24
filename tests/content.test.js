@@ -30,7 +30,11 @@ test('the fee FAQ states all three fees in both languages', () => {
   for (const lang of ['en', 'hi']) for (const fee of ['₹99', '₹300', '₹1200']) assert.ok(faq.a[lang].includes(fee), `${lang} ${fee}`);
 });
 
-test('registration goes to the Google Form and the map link is the shared Google Maps link', () => {
-  assert.match(SITE.registerUrl, /^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform$/);
+test('there is no QR code or Google Form any more, and the map link is the shared Google Maps link', () => {
+  assert.equal(SITE.registerUrl, undefined);
   assert.match(SITE.clinic.mapsUrl, /^https:\/\/maps\.app\.goo\.gl\/[\w-]+$/);
+});
+
+test('the draft ribbon is off because Dr. Shanu approved the text', () => {
+  assert.equal(SITE.approved, true);
 });
