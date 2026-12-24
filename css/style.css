@@ -63,7 +63,7 @@ main:focus { outline: none; }
 .chips-row li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .25rem .85rem; font-size: .92rem; font-weight: 500; box-shadow: 0 2px 8px rgba(18, 58, 115, .06); }
 .hero-art { margin: 0; position: relative; animation: rise .9s .1s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-art::before { content: ""; position: absolute; inset: -14px -14px 14px 14px; border: 3px solid var(--b200); border-radius: 999px 999px 28px 28px; z-index: 0; }
-.hero-art img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 58% 50%; border-radius: 999px 999px 28px 28px; background: var(--b100); box-shadow: var(--shadow); }
+.hero-art img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 999px 999px 28px 28px; background: var(--b100); box-shadow: var(--shadow); }
 .badge { position: absolute; z-index: 2; background: #fff; border-radius: 14px; padding: .45rem .9rem; font-size: .88rem; font-weight: 700; color: var(--b900); box-shadow: var(--shadow); border: 1px solid var(--line); animation: floaty 5s ease-in-out infinite; }
 .badge-a { left: -18px; bottom: 90px; }
 .badge-b { right: -12px; bottom: 30px; font-weight: 500; color: var(--muted); animation-delay: -2.5s; }
@@ -95,12 +95,24 @@ main:focus { outline: none; }
 /* every-sunday badge */
 .every { display: inline-block; background: var(--b800); color: #fff; font-weight: 800; padding: .3rem .9rem; border-radius: 999px; font-size: .9rem; margin-bottom: .7rem; animation: pulse 2.4s infinite; }
 
-/* QR card */
-.qr-card { position: relative; isolation: isolate; background: #fff; border-radius: 24px; padding: 1.3rem; text-align: center; box-shadow: var(--shadow); }
-.qr-card::before { content: ""; position: absolute; inset: -3px; border-radius: 27px; z-index: -1; background: linear-gradient(120deg, var(--b500), var(--b800), var(--b200), var(--b500)); background-size: 300% 300%; animation: gradientMove 8s ease infinite; }
-.qr-frame { width: min(260px, 100%); margin: .6rem auto; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
-.qr-frame svg { display: block; width: 100%; height: auto; }
-.qr-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .6rem; }
+/* booking card */
+.book-card { position: relative; isolation: isolate; background: #fff; border-radius: 24px; padding: 1.3rem; box-shadow: var(--shadow); }
+.book-card::before { content: ""; position: absolute; inset: -3px; border-radius: 27px; z-index: -1; background: linear-gradient(120deg, var(--b500), var(--b800), var(--b200), var(--b500)); background-size: 300% 300%; animation: gradientMove 8s ease infinite; }
+.ff { margin-bottom: .8rem; }
+.ff label { display: block; font-weight: 700; margin-bottom: .25rem; }
+.ff .field { width: 100%; }
+.small-note { margin: .25rem 0 .8rem; font-size: .88rem; }
+.field-error { color: var(--bad); font-weight: 700; font-size: .92rem; margin: .3rem 0 0; }
+.field[aria-invalid="true"] { border-color: var(--bad); }
+.consent { margin: .4rem 0 .8rem; align-items: flex-start; font-size: .94rem; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.book-status { margin-top: .8rem; }
+.book-status:focus { outline: none; }
+.book-status .ok { background: #e6f4ec; color: var(--good); font-weight: 700; border-radius: 12px; padding: .7rem 1rem; margin: 0; }
+.notice { background: #fff3cd; color: #5c4400; border-radius: 12px; padding: .7rem 1rem; margin: 0 0 .6rem; }
+.years-row { margin: -.3rem 0 1rem; }
+.years-row label { display: block; font-weight: 700; margin-bottom: .25rem; }
+.years-row .field { max-width: 11rem; }
 
 /* tabs */
 .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
@@ -112,14 +124,12 @@ main:focus { outline: none; }
 .tile { grid-column: span 2; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 1.3rem; box-shadow: 0 6px 20px rgba(18, 58, 115, .06); transition: transform .25s ease, box-shadow .25s ease; }
 .tile:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .tile-1, .tile-2 { grid-column: span 3; }
-.tile-1 { background: linear-gradient(135deg, var(--b700), var(--b900)); color: #fff; border-color: transparent; }
-.tile-1 h3, .tile-1 p { color: #fff; }
+.tile-1 { background: linear-gradient(135deg, var(--b100), var(--b50)); border-color: var(--b200); }
 .tile h3 { margin-top: .6rem; }
 .tile p { margin: 0; color: var(--muted); }
 .tile-icon { display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 14px; background: var(--b100); }
-.tile-1 .tile-icon { background: rgba(255, 255, 255, .16); }
+.tile-1 .tile-icon { background: #fff; }
 .icon { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--b700); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.tile-1 .icon { stroke: #fff; }
 
 /* plans */
 .plans { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: stretch; }
@@ -211,7 +221,6 @@ details p { margin: .6rem 0 0; }
 
 /* sticky mobile bar and print sign */
 .sticky-cta { display: none; }
-.print-sign { display: none; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -22px) scale(1.1); } }
@@ -238,15 +247,6 @@ details p { margin: .6rem 0 0; }
   body { padding-bottom: 5.2rem; }
   .sticky-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; gap: .6rem; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .94); backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
   .sticky-cta .btn { flex: 1; padding: .65rem .8rem; }
-}
-@media print {
-  body > *:not(#print-sign) { display: none !important; }
-  body { background: #fff; padding: 0; }
-  .print-sign { display: flex !important; flex-direction: column; align-items: center; text-align: center; gap: .4cm; padding: 1.5cm; color: #000; }
-  .print-sign h2 { font-size: 36pt; color: #0b2447; }
-  .print-sign svg { width: 12cm; height: 12cm; }
-  .print-sign img { width: 3cm; height: 3cm; }
-  .sign-fee { font-weight: 800; font-size: 20pt; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
