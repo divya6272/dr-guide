@@ -37,3 +37,8 @@ test('matchFaq answers questions about the personal consultation, treatment and 
   assert.equal(matchFaq('treatment package kya hai', FAQS).id, 'treatment');
   assert.equal(matchFaq('clinic kahan hai', FAQS).id, 'where');
 });
+
+test('matchFaq understands appointment and booking questions', () => {
+  assert.equal(matchFaq('appointment book karna hai', FAQS).id, 'join');
+  assert.equal(matchFaq('how do I book', FAQS).id, 'join');
+});
